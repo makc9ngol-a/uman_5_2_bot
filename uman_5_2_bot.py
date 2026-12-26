@@ -432,22 +432,7 @@ def run_once(state: dict):
 
     send_or_edit_status(state, now)
     save_state(state)
-
-
 def main():
-    state = load_state()
-    while True:
-        try:
-            run_once(state)
-        except Exception as e:
-            print(f"[{datetime.now(TZ)}] Помилка: {e}")
-        time.sleep(CHECK_INTERVAL_SECONDS)
-
-
-if __name__ == "__main__":
-    main()
-
-    def main():
     state = load_state()
     if os.getenv("RUN_ONCE") == "1":
         run_once(state)
@@ -458,3 +443,7 @@ if __name__ == "__main__":
         except Exception as e:
             print(f"[{datetime.now(TZ)}] Помилка: {e}")
         time.sleep(CHECK_INTERVAL_SECONDS)
+
+
+if __name__ == "__main__":
+    main()
