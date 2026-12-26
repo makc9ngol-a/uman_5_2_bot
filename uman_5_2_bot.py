@@ -437,15 +437,16 @@ def run_once(state: dict):
 
 
 def main():
-    now = datetime.now(TZ)
-    today = now.date()
-    tomorrow = today + timedelta(days=1)
-    out1 = normalize_outages([["09:00", "13:00"], ["15:30", "19:00"], ["21:00", "24:00"]])
-    out2 = normalize_outages([["08:00", "11:30"], ["16:00", "20:00"]])
-    png_bytes = generate_schedule_image(today, out1, tomorrow, out2, now)
-    caption = format_caption(today, out1)
-    send_photo(png_bytes, caption)
-    return
+    state = load_state()
+    if os.getenv("RUN_ONCE") == "1":
+        run_once(state)
+        return
+    while True:
+        try:
+            run_once(state)
+        except Exception as e:
+            print(f"[{datetime.now(TZ)}] Помилка: {e}")
+        time.sleep(CHECK_INTERVAL_SECONDS)
 
 
 if __name__ == "__main__":
