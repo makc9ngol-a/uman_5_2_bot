@@ -356,14 +356,9 @@ def format_caption(target_date: date, outages: list[tuple[int, int]]) -> str:
 
 
 def format_status_message(now: datetime) -> str:
-    hhmm = now.strftime("%H:%M")
     return (
         f"<blockquote>⚡ <b>ОПЕРАТИВНЕ ЗВЕДЕННЯ (Група {QUEUE})</b>\n"
-        f"✅ Наразі ситуація стабільна.\n"
-        f"Відхилень від графіку не зафіксовано.</blockquote>\n"
-        f"🌐 <i>Дані офіційного каналу Черкасиобленерго</i>\n"
-        f"🤖 <i>Автоматичний моніторинг ({hhmm})</i>\n"
-        f'👉 <a href="{CHANNEL_LINK}">Моніторинг Черкасиобленерго</a> 👈'
+        f"✅ Згідно з актуальним графіком, сьогодні відключень електроенергії не заплановано.</blockquote>"
     )
 
 
