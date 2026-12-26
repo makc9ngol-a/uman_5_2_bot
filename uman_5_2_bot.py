@@ -167,13 +167,17 @@ def fetch_schedules_by_date() -> dict[str, dict]:
             continue
 
         match = pattern.search(text)
-        if not match:
-            continue
-
-        raw = match.group(1).strip().rstrip(".")
-        intervals = re.findall(r"(\d{2}:\d{2})\s*[-–—]\s*(\d{2}:\d{2})", raw)
-        if not intervals:
-            continue
+        if match:
+            raw = match.group(1).strip().rstrip(".")
+            intervals = re.findall(r"(\d{2}:\d{2})\s*[-–—]\s*(\d{2}:\d{2})", raw)
+            if not intervals:
+                continue
+        else:
+            # Якщо це повний графік ГПВ (є щонайменше 2 інші підчерги), а 5.2 відсутня — світло цілий день
+            other_queues = re.findall(r"(?m)^\s*[1-6]\.[12]\s+\d{2}:\d{2}", text)
+            if len(other_queues) < 2:
+                continue
+            intervals = []
 
         # Перезаписуємо — оскільки проходимо зверху вниз, залишається найновіший пост для цієї дати
         found[d.isoformat()] = {
@@ -337,10 +341,13 @@ def format_caption(target_date: date, outages: list[tuple[int, int]]) -> str:
     on_mins = 1440 - off_mins
 
     lines = [f"⚠️ <b>{weekday}, {date_str}</b>"]
-    for s, e, has_power in segments:
-        icon = "🟢" if has_power else "⭕"
-        dur = fmt_hours(e - s)
-        lines.append(f"{icon} {fmt_minutes(s)} - {fmt_minutes(e)} ({dur} год.)")
+    if not outages:
+        lines.append(f"🟢 За графіком {QUEUE} буде цілий день світло.")
+    else:
+        for s, e, has_power in segments:
+            icon = "🟢" if has_power else "⭕"
+            dur = fmt_hours(e - s)
+            lines.append(f"{icon} {fmt_minutes(s)} - {fmt_minutes(e)} ({dur} год.)")
 
     lines.append(f"📊 <i>Світло є: {fmt_hours(on_mins)} год. | Немає: {fmt_hours(off_mins)} год.</i>")
     lines.append("―――――――――――――――")
@@ -432,6 +439,8 @@ def run_once(state: dict):
 
     send_or_edit_status(state, now)
     save_state(state)
+
+
 def main():
     state = load_state()
     if os.getenv("RUN_ONCE") == "1":
