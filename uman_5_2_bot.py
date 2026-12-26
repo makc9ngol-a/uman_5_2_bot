@@ -378,13 +378,16 @@ def send_or_edit_status(state: dict, now: datetime):
     text = format_status_message(now)
     msg_id = state.get("status_message_id")
     if msg_id:
+        if state.get("status_text") == text:
+            return
         url = f"https://api.telegram.org/bot{BOT_TOKEN}/editMessageText"
         r = requests.post(
             url,
             json={"chat_id": TARGET_CHAT, "message_id": msg_id, "text": text, "parse_mode": "HTML"},
             timeout=15,
         )
-        if r.ok:
+        if r.ok or "message is not modified" in r.text.lower():
+            state["status_text"] = text
             return
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
     r = requests.post(
@@ -394,6 +397,7 @@ def send_or_edit_status(state: dict, now: datetime):
     )
     if r.ok:
         state["status_message_id"] = r.json()["result"]["message_id"]
+        state["status_text"] = text
 
 
 # ----------------------- СТАН -----------------------
