@@ -30,7 +30,7 @@ jobs:
           CHANNEL_LINK: ${{ secrets.CHANNEL_LINK }}
           CHANNEL_LABEL: ${{ secrets.CHANNEL_LABEL }}
           RUN_ONCE: "1"
-        run: python cherkasy_5_2_bot.py
+        run: python uman_5_2_bot.py
 
       - name: Зберегти state.json
         run: |
