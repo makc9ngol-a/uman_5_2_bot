@@ -124,7 +124,7 @@ def is_minute_outage(minute_start: int, minute_end: int, outages: list[tuple[int
 # ------------------ ПАРСИНГ КАНАЛУ ------------------
 def parse_date_from_text(text: str, today: date) -> date | None:
     m = re.search(
-        r"на\s+(\d{1,2})\s+(" + "|".join(MONTHS_GEN.keys()) + r")",
+        r"(?:на\s+)?\b(\d{1,2})\s+(" + "|".join(MONTHS_GEN.keys()) + r")\b",
         text.lower(),
     )
     if not m:
