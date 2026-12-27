@@ -342,7 +342,7 @@ def format_caption(target_date: date, outages: list[tuple[int, int]]) -> str:
 
     lines = [f"⚠️ <b>{weekday}, {date_str}</b>"]
     if not outages:
-        lines.append(f"🟢 За графіком {QUEUE} буде цілий день світло.")
+        lines.append(f"🟢 Для черги {QUEUE} відключень не заплановано.")
     else:
         for s, e, has_power in segments:
             icon = "🟢" if has_power else "⭕"
