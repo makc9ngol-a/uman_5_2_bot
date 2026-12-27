@@ -1,5 +1,44 @@
 {
-  "schedules": {},
+  "schedules": {
+    "2026-12-23": {
+      "post_id": "pat_cherkasyoblenergo/2224",
+      "intervals": [
+        [
+          "14:00",
+          "16:00"
+        ],
+        [
+          "20:00",
+          "22:00"
+        ]
+      ]
+    },
+    "2026-12-24": {
+      "post_id": "pat_cherkasyoblenergo/2229",
+      "intervals": [
+        [
+          "18:00",
+          "20:00"
+        ]
+      ]
+    },
+    "2026-12-25": {
+      "post_id": "pat_cherkasyoblenergo/2232",
+      "intervals": []
+    },
+    "2026-12-26": {
+      "post_id": "pat_cherkasyoblenergo/2234",
+      "intervals": []
+    },
+    "2026-12-27": {
+      "post_id": "pat_cherkasyoblenergo/2236",
+      "intervals": []
+    },
+    "2026-12-28": {
+      "post_id": "pat_cherkasyoblenergo/2238",
+      "intervals": []
+    }
+  },
   "status_message_id": 6,
   "status_text": "<blockquote>⚡ <b>ОПЕРАТИВНЕ ЗВЕДЕННЯ (Група 5.2)</b>\n✅ Згідно з актуальним графіком, сьогодні відключень електроенергії не заплановано.</blockquote>"
 }
