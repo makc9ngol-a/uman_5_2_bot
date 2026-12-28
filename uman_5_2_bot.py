@@ -420,20 +420,24 @@ def run_once(state: dict):
     tomorrow = today + timedelta(days=1)
 
     fetched = fetch_schedules_by_date()
-    changed = False
+    changed_dates = []
 
     for d_iso, entry in fetched.items():
         prev = state["schedules"].get(d_iso)
         if not prev or prev["intervals"] != entry["intervals"]:
             state["schedules"][d_iso] = entry
-            changed = True
+            changed_dates.append(d_iso)
 
-    if changed:
+    if changed_dates:
         out1 = normalize_outages(state["schedules"].get(today.isoformat(), {}).get("intervals", []))
         out2 = normalize_outages(state["schedules"].get(tomorrow.isoformat(), {}).get("intervals", []))
 
         png_bytes = generate_schedule_image(today, out1, tomorrow, out2, now)
-        caption = format_caption(today, out1)
+        # Якщо оновився саме завтрашній графік (а сьогоднішній не змінювався) — показуємо в підписі завтра
+        if tomorrow.isoformat() in changed_dates and today.isoformat() not in changed_dates:
+            caption = format_caption(tomorrow, out2)
+        else:
+            caption = format_caption(today, out1)
         send_photo(png_bytes, caption)
 
     send_or_edit_status(state, now)
