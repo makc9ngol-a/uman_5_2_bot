@@ -440,7 +440,6 @@ def run_once(state: dict):
             caption = format_caption(today, out1)
         send_photo(png_bytes, caption)
 
-    send_or_edit_status(state, now)
     save_state(state)
 
 
