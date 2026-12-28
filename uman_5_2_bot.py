@@ -434,7 +434,7 @@ def run_once(state: dict):
 
         png_bytes = generate_schedule_image(today, out1, tomorrow, out2, now)
         # Якщо оновився саме завтрашній графік (а сьогоднішній не змінювався) — показуємо в підписі завтра
-        if tomorrow.isoformat() in changed_dates and today.isoformat() not in changed_dates:
+        if tomorrow.isoformat() in changed_dates:
             caption = format_caption(tomorrow, out2)
         else:
             caption = format_caption(today, out1)
