@@ -37,6 +37,27 @@
     "2026-12-28": {
       "post_id": "pat_cherkasyoblenergo/2238",
       "intervals": []
+    },
+    "2026-12-29": {
+      "post_id": "pat_cherkasyoblenergo/2241",
+      "intervals": [
+        [
+          "04:00",
+          "06:00"
+        ],
+        [
+          "09:00",
+          "12:00"
+        ],
+        [
+          "15:00",
+          "18:00"
+        ],
+        [
+          "21:00",
+          "23:00"
+        ]
+      ]
     }
   },
   "status_message_id": 6,
