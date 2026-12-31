@@ -77,8 +77,13 @@
       ]
     },
     "2026-12-31": {
-      "post_id": "pat_cherkasyoblenergo/2258",
-      "intervals": []
+      "post_id": "pat_cherkasyoblenergo/2260",
+      "intervals": [
+        [
+          "17:00",
+          "21:00"
+        ]
+      ]
     }
   },
   "status_message_id": 12,
